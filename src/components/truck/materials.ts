@@ -1,21 +1,27 @@
-import { LUNAR_ROCK, LUNAR_ROCK_DARK, STEEL, BLACK_MATTE, RUBBER, GLASS } from '../../data/catalog'
+import { LUNAR_ROCK, LUNAR_ROCK_DARK, STEEL, BLACK_MATTE, RUBBER } from '../../data/catalog'
 
 export const bodyMat = {
   color: LUNAR_ROCK,
-  metalness: 0.48,
-  roughness: 0.42,
+  metalness: 0.42,
+  roughness: 0.48,
 }
 
 export const bodyDarkMat = {
   color: LUNAR_ROCK_DARK,
-  metalness: 0.45,
-  roughness: 0.48,
+  metalness: 0.4,
+  roughness: 0.52,
 }
 
 export const plasticMat = {
   color: BLACK_MATTE,
-  metalness: 0.15,
-  roughness: 0.75,
+  metalness: 0.12,
+  roughness: 0.78,
+}
+
+export const overfenderMat = {
+  color: '#1B1D1F',
+  metalness: 0.08,
+  roughness: 0.88,
 }
 
 export const steelMat = {
@@ -31,11 +37,11 @@ export const rubberMat = {
 }
 
 export const glassMat = {
-  color: GLASS,
-  metalness: 0.9,
-  roughness: 0.08,
+  color: '#6A8498',
+  metalness: 0.85,
+  roughness: 0.06,
   transparent: true,
-  opacity: 0.45,
+  opacity: 0.38,
 }
 
 export const chromeMat = {
@@ -44,8 +50,14 @@ export const chromeMat = {
   roughness: 0.12,
 }
 
+export const grilleMat = {
+  color: '#2A2C2E',
+  metalness: 0.35,
+  roughness: 0.55,
+}
+
 export const wheelColors: Record<string, string> = {
-  stock: '#B0B4B8',
+  stock: '#B8BCC0',
   bronze: '#8B6914',
   beadlock: '#1C1E20',
   gunmetal: '#5A5E64',

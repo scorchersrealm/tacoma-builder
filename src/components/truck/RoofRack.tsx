@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import type { ThreeEvent } from '@react-three/fiber'
 import type { CategoryId } from '../../data/catalog'
 import { steelMat as sm } from './materials'
+import { D } from './dimensions'
 
 interface Props {
   style: string
@@ -13,8 +14,12 @@ interface Props {
   attachmentHighlighted: boolean
 }
 
-/** Cab roof approx center */
-const ROOF = { y: 1.78, xStart: -1.85, xEnd: 0.15, z: 0.58 }
+const ROOF = {
+  y: D.roofY,
+  xStart: D.cabFront + 0.35,
+  xEnd: D.cabRear - 0.15,
+  z: 0.58,
+}
 
 export function RoofRack({
   style,

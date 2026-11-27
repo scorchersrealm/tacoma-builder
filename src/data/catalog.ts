@@ -23,9 +23,9 @@ export interface Category {
   options: PartOption[]
 }
 
-/** Toyota Lunar Rock — cool gray-green, not warm beige */
-export const LUNAR_ROCK = '#A7AAA0'
-export const LUNAR_ROCK_DARK = '#7E8178'
+/** Toyota Lunar Rock — flat sage/seafoam gray-green */
+export const LUNAR_ROCK = '#9EA59A'
+export const LUNAR_ROCK_DARK = '#7A8176'
 export const ACCENT = '#C45C26'
 export const STEEL = '#4A4E52'
 export const BLACK_MATTE = '#1A1C1E'

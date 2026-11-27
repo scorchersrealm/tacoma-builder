@@ -1,6 +1,7 @@
 import type { ThreeEvent } from '@react-three/fiber'
 import type { CategoryId } from '../../data/catalog'
 import { bodyMat, steelMat as sm, plasticMat as pm, chromeMat } from './materials'
+import { D } from './dimensions'
 
 interface Props {
   front: string
@@ -48,9 +49,9 @@ export function Bumpers({
         {front === 'steel' && <FrontSteel />}
         {front === 'hybrid' && <FrontHybrid />}
         {frontHighlighted && (
-          <mesh position={[-2.55, 0.45, 0]}>
-            <boxGeometry args={[0.7, 0.7, 2.0]} />
-            <meshBasicMaterial color="#C45C26" transparent opacity={0.12} depthWrite={false} />
+          <mesh position={[D.bumperFront + 0.15, 0.45, 0]}>
+            <boxGeometry args={[0.7, 0.7, 2.05]} />
+            <meshBasicMaterial color="#C45C26" transparent opacity={0.1} depthWrite={false} />
           </mesh>
         )}
       </group>
@@ -64,9 +65,9 @@ export function Bumpers({
         {rear === 'steel' && <RearSteel />}
         {rear === 'swingout' && <RearSwingOut />}
         {rearHighlighted && (
-          <mesh position={[2.75, 0.5, 0]}>
+          <mesh position={[D.bedRear + 0.35, 0.5, 0]}>
             <boxGeometry args={[0.8, 0.8, 2.0]} />
-            <meshBasicMaterial color="#C45C26" transparent opacity={0.12} depthWrite={false} />
+            <meshBasicMaterial color="#C45C26" transparent opacity={0.1} depthWrite={false} />
           </mesh>
         )}
       </group>
@@ -76,54 +77,58 @@ export function Bumpers({
 
 function FrontStock() {
   return (
-    <group position={[-2.45, 0.4, 0]}>
+    <group position={[D.bumperFront + 0.12, 0.42, 0]}>
+      {/* Body-color upper bumper */}
       <mesh castShadow>
-        <boxGeometry args={[0.35, 0.35, 1.85]} />
+        <boxGeometry args={[0.38, 0.32, 1.88]} />
         <meshStandardMaterial {...bodyMat} />
       </mesh>
-      <mesh position={[0.05, -0.22, 0]}>
-        <boxGeometry args={[0.3, 0.12, 1.7]} />
+      {/* Black lower valence */}
+      <mesh position={[0.02, -0.22, 0]}>
+        <boxGeometry args={[0.34, 0.14, 1.75]} />
         <meshStandardMaterial {...pm} />
       </mesh>
-      {/* Fog light housings */}
-      {[-0.65, 0.65].map((z) => (
-        <mesh key={z} position={[-0.1, 0.02, z]}>
-          <boxGeometry args={[0.12, 0.12, 0.28]} />
+      {/* Fog housings */}
+      {[-0.62, 0.62].map((z) => (
+        <mesh key={z} position={[-0.08, 0.0, z]}>
+          <boxGeometry args={[0.14, 0.14, 0.3]} />
           <meshStandardMaterial {...pm} />
         </mesh>
       ))}
+      {/* Tow hook hint */}
+      <mesh position={[-0.15, -0.08, -0.35]} rotation={[0, 0, Math.PI / 2]}>
+        <torusGeometry args={[0.05, 0.012, 8, 14]} />
+        <meshStandardMaterial {...chromeMat} />
+      </mesh>
     </group>
   )
 }
 
 function FrontSteel() {
   return (
-    <group position={[-2.5, 0.4, 0]}>
+    <group position={[D.bumperFront + 0.08, 0.42, 0]}>
       <mesh castShadow>
-        <boxGeometry args={[0.4, 0.45, 1.95]} />
+        <boxGeometry args={[0.42, 0.48, 1.98]} />
         <meshStandardMaterial {...sm} />
       </mesh>
-      {/* Winch plate */}
       <mesh position={[-0.05, 0.05, 0]}>
-        <boxGeometry args={[0.2, 0.22, 0.55]} />
+        <boxGeometry args={[0.22, 0.24, 0.55]} />
         <meshStandardMaterial color="#2A2C2E" metalness={0.7} roughness={0.35} />
       </mesh>
-      {/* D-rings */}
-      {[-0.7, 0.7].map((z) => (
+      {[-0.72, 0.72].map((z) => (
         <mesh key={z} position={[-0.22, -0.05, z]} rotation={[0, 0, Math.PI / 2]}>
           <torusGeometry args={[0.06, 0.015, 8, 16]} />
           <meshStandardMaterial {...chromeMat} />
         </mesh>
       ))}
-      {/* Bull bar stubs */}
-      {[-0.45, 0.45].map((z) => (
-        <mesh key={`b-${z}`} position={[-0.15, 0.35, z]} castShadow>
+      {[-0.48, 0.48].map((z) => (
+        <mesh key={`b-${z}`} position={[-0.12, 0.38, z]} castShadow>
           <cylinderGeometry args={[0.03, 0.03, 0.35, 10]} />
           <meshStandardMaterial {...sm} />
         </mesh>
       ))}
-      <mesh position={[-0.15, 0.52, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
-        <cylinderGeometry args={[0.03, 0.03, 0.95, 10]} />
+      <mesh position={[-0.12, 0.55, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
+        <cylinderGeometry args={[0.03, 0.03, 1.0, 10]} />
         <meshStandardMaterial {...sm} />
       </mesh>
     </group>
@@ -132,17 +137,17 @@ function FrontSteel() {
 
 function FrontHybrid() {
   return (
-    <group position={[-2.45, 0.4, 0]}>
+    <group position={[D.bumperFront + 0.12, 0.42, 0]}>
       <mesh castShadow>
-        <boxGeometry args={[0.35, 0.32, 1.85]} />
+        <boxGeometry args={[0.36, 0.3, 1.88]} />
         <meshStandardMaterial {...bodyMat} />
       </mesh>
-      <mesh position={[0, -0.28, 0]} castShadow>
-        <boxGeometry args={[0.38, 0.18, 1.9]} />
+      <mesh position={[0, -0.26, 0]} castShadow>
+        <boxGeometry args={[0.4, 0.18, 1.95]} />
         <meshStandardMaterial {...sm} />
       </mesh>
       {[-0.75, 0.75].map((z) => (
-        <mesh key={z} position={[-0.18, -0.28, z]} rotation={[0, 0, Math.PI / 2]}>
+        <mesh key={z} position={[-0.18, -0.26, z]} rotation={[0, 0, Math.PI / 2]}>
           <torusGeometry args={[0.05, 0.012, 8, 16]} />
           <meshStandardMaterial {...chromeMat} />
         </mesh>
@@ -153,14 +158,26 @@ function FrontHybrid() {
 
 function RearStock() {
   return (
-    <group position={[2.65, 0.42, 0]}>
+    <group position={[D.bedRear + 0.28, 0.45, 0]}>
+      {/* Bright chrome Tacoma rear bumper */}
       <mesh castShadow>
-        <boxGeometry args={[0.3, 0.28, 1.85]} />
-        <meshStandardMaterial {...bodyMat} />
+        <boxGeometry args={[0.34, 0.3, 1.92]} />
+        <meshStandardMaterial color="#D8DCE0" metalness={1} roughness={0.08} />
       </mesh>
-      {/* Hitch */}
-      <mesh position={[0.2, -0.05, 0]}>
-        <boxGeometry args={[0.25, 0.1, 0.18]} />
+      {/* End-cap shine */}
+      {[-0.85, 0.85].map((z) => (
+        <mesh key={z} position={[0.02, 0, z]} castShadow>
+          <boxGeometry args={[0.3, 0.28, 0.22]} />
+          <meshStandardMaterial {...chromeMat} />
+        </mesh>
+      ))}
+      {/* Black step pad */}
+      <mesh position={[0.02, 0.12, 0]}>
+        <boxGeometry args={[0.28, 0.06, 0.9]} />
+        <meshStandardMaterial {...pm} />
+      </mesh>
+      <mesh position={[0.22, -0.05, 0]}>
+        <boxGeometry args={[0.28, 0.1, 0.18]} />
         <meshStandardMaterial {...sm} />
       </mesh>
     </group>
@@ -169,12 +186,11 @@ function RearStock() {
 
 function RearSteel() {
   return (
-    <group position={[2.7, 0.4, 0]}>
+    <group position={[D.bedRear + 0.3, 0.42, 0]}>
       <mesh castShadow>
         <boxGeometry args={[0.4, 0.35, 1.95]} />
         <meshStandardMaterial {...sm} />
       </mesh>
-      {/* Steps */}
       {[-0.55, 0.55].map((z) => (
         <mesh key={z} position={[0.15, -0.05, z]} castShadow>
           <boxGeometry args={[0.25, 0.06, 0.35]} />
@@ -191,12 +207,11 @@ function RearSteel() {
 
 function RearSwingOut() {
   return (
-    <group position={[2.7, 0.45, 0]}>
+    <group position={[D.bedRear + 0.3, 0.48, 0]}>
       <mesh castShadow>
-        <boxGeometry args={[0.35, 0.32, 1.9]} />
+        <boxGeometry args={[0.36, 0.32, 1.9]} />
         <meshStandardMaterial {...sm} />
       </mesh>
-      {/* Swing arm + spare */}
       <group position={[0.35, 0.35, -0.55]}>
         <mesh castShadow>
           <boxGeometry args={[0.08, 0.08, 0.7]} />
@@ -211,7 +226,6 @@ function RearSwingOut() {
           <meshStandardMaterial color="#1C1E20" metalness={0.6} roughness={0.4} />
         </mesh>
       </group>
-      {/* Jerry mounts on bumper */}
       {[0.4, 0.65].map((z) => (
         <mesh key={z} position={[0.2, 0.25, z]} castShadow>
           <boxGeometry args={[0.18, 0.35, 0.15]} />

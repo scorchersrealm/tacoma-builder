@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import type { ThreeEvent } from '@react-three/fiber'
 import type { CategoryId } from '../../data/catalog'
 import { steelMat as sm, plasticMat as pm } from './materials'
+import { D } from './dimensions'
 
 interface Props {
   style: string
@@ -13,8 +14,12 @@ interface Props {
   attachmentHighlighted: boolean
 }
 
-/** Bed sits roughly from x=0.35 to x=2.55 for long bed */
-const BED = { z: 0.72, y: 1.35, xStart: 0.4, xEnd: 2.45 }
+const BED = {
+  z: D.bedOuterW / 2 - 0.08,
+  y: D.bedRailY,
+  xStart: D.bedFront + 0.12,
+  xEnd: D.bedRear - 0.1,
+}
 
 export function BedRack({
   style,
