@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { createPortal } from 'react-dom'
 import {
   CATEGORIES,
   getCategory,
@@ -21,6 +22,11 @@ export function Configurator() {
   const totalPrice = useConfigStore((s) => s.totalPrice)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [intro, setIntro] = useState(true)
+  const [stageEl, setStageEl] = useState<HTMLElement | null>(null)
+
+  useEffect(() => {
+    setStageEl(document.querySelector('.app__stage'))
+  }, [])
 
   useEffect(() => {
     const t = window.setTimeout(() => setIntro(false), 2200)
@@ -47,45 +53,54 @@ export function Configurator() {
     setActiveCategory(activeCategory === id ? null : id)
   }
 
+  const overlays =
+    stageEl &&
+    createPortal(
+      <div className="stage-overlays">
+        <header className={`brand ${intro ? 'brand--intro' : ''}`}>
+          <p className="brand__eyebrow">2023 · Long Bed · Full Cab</p>
+          <h1 className="brand__title">TACOMA</h1>
+          <p className="brand__sub">Lunar Rock · Build your overland setup</p>
+        </header>
+
+        <nav className="rail" aria-label="Part categories">
+          {CATEGORIES.map((cat) => {
+            const selected = selections[cat.id]
+            const opt = getOption(cat.id, selected)
+            const isActive = activeCategory === cat.id
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                className={`rail__btn ${isActive ? 'is-active' : ''}`}
+                onClick={() => pickCategory(cat.id)}
+              >
+                <span className="rail__label">{cat.shortLabel}</span>
+                <span className="rail__value">{opt.name}</span>
+              </button>
+            )
+          })}
+        </nav>
+
+        <button
+          type="button"
+          className="mobile-toggle"
+          onClick={() => setMobileOpen((v) => !v)}
+        >
+          {mobileOpen ? 'Close builder' : 'Open builder'}
+        </button>
+
+        <div className="hint">
+          <span>Drag to orbit · Scroll to zoom · Click parts to configure</span>
+        </div>
+      </div>,
+      stageEl,
+    )
+
   return (
     <>
-      {/* Brand hero overlay — first viewport signal */}
-      <header className={`brand ${intro ? 'brand--intro' : ''}`}>
-        <p className="brand__eyebrow">2023 · Long Bed · Full Cab</p>
-        <h1 className="brand__title">TACOMA</h1>
-        <p className="brand__sub">Lunar Rock · Build your overland setup</p>
-      </header>
+      {overlays}
 
-      {/* Hotspot category rail */}
-      <nav className="rail" aria-label="Part categories">
-        {CATEGORIES.map((cat) => {
-          const selected = selections[cat.id]
-          const opt = getOption(cat.id, selected)
-          const isActive = activeCategory === cat.id
-          return (
-            <button
-              key={cat.id}
-              type="button"
-              className={`rail__btn ${isActive ? 'is-active' : ''}`}
-              onClick={() => pickCategory(cat.id)}
-            >
-              <span className="rail__label">{cat.shortLabel}</span>
-              <span className="rail__value">{opt.name}</span>
-            </button>
-          )
-        })}
-      </nav>
-
-      {/* Mobile toggle */}
-      <button
-        type="button"
-        className="mobile-toggle"
-        onClick={() => setMobileOpen((v) => !v)}
-      >
-        {mobileOpen ? 'Close builder' : 'Open builder'}
-      </button>
-
-      {/* Side panel */}
       <aside className={`panel ${mobileOpen ? 'is-open' : ''}`}>
         <div className="panel__head">
           <div>
@@ -168,10 +183,6 @@ export function Configurator() {
           <p className="panel__note">Visual build · not a dealer quote</p>
         </footer>
       </aside>
-
-      <div className="hint">
-        <span>Drag to orbit · Scroll to zoom · Click parts to configure</span>
-      </div>
     </>
   )
 }

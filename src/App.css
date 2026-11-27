@@ -1,5 +1,4 @@
 .app {
-  position: relative;
   width: 100%;
   height: 100%;
   min-height: 100dvh;
@@ -10,20 +9,33 @@
     linear-gradient(165deg, #14171c 0%, #1a1d22 45%, #121418 100%);
 }
 
+.app__viewport {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+}
+
 .app__stage {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
   z-index: 1;
 }
 
-/* ---------- Brand ---------- */
+.app__stage canvas {
+  display: block;
+}
+
+/* ---------- Brand (over stage only) ---------- */
 .brand {
   position: absolute;
   top: clamp(1.25rem, 3vw, 2.25rem);
   left: clamp(1.25rem, 3vw, 2.5rem);
   z-index: 5;
   pointer-events: none;
-  max-width: min(28rem, 70vw);
+  max-width: min(26rem, 72%);
   animation: brand-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -45,7 +57,7 @@
   margin: 0.15em 0 0;
   font-family: 'Bebas Neue', 'Barlow Condensed', sans-serif;
   font-weight: 400;
-  font-size: clamp(4.5rem, 14vw, 8.5rem);
+  font-size: clamp(3.75rem, 11vw, 7rem);
   line-height: 0.85;
   letter-spacing: 0.04em;
   color: #e8e4d8;
@@ -56,7 +68,7 @@
   margin: 0.55rem 0 0;
   font-family: 'Barlow', system-ui, sans-serif;
   font-weight: 400;
-  font-size: clamp(0.9rem, 1.6vw, 1.05rem);
+  font-size: clamp(0.85rem, 1.5vw, 1rem);
   color: rgba(196, 92, 38, 0.95);
   letter-spacing: 0.04em;
 }
@@ -89,8 +101,8 @@
 .rail {
   position: absolute;
   left: clamp(1rem, 2.5vw, 2rem);
-  top: clamp(11rem, 22vh, 14rem);
-  bottom: clamp(3.5rem, 7vh, 5rem);
+  top: clamp(9.5rem, 20vh, 12.5rem);
+  bottom: clamp(3.25rem, 6vh, 4.5rem);
   z-index: 5;
   display: flex;
   flex-direction: column;
@@ -120,8 +132,8 @@
   backdrop-filter: blur(10px);
   color: #e8e4d8;
   text-align: left;
-  padding: 0.55rem 0.85rem;
-  min-width: 9.5rem;
+  padding: 0.5rem 0.8rem;
+  min-width: 9rem;
   cursor: pointer;
   transition:
     border-color 0.2s ease,
@@ -142,7 +154,7 @@
 .rail__label {
   display: block;
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: rgba(200, 196, 184, 0.55);
@@ -150,29 +162,25 @@
 
 .rail__value {
   display: block;
-  margin-top: 0.15rem;
+  margin-top: 0.12rem;
   font-family: 'Barlow', sans-serif;
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 500;
 }
 
-/* ---------- Panel ---------- */
+/* ---------- Panel (sibling of stage, not overlay) ---------- */
 .panel {
-  position: absolute;
-  top: 0;
-  right: 0;
+  position: relative;
   z-index: 6;
-  width: min(24rem, 100%);
+  flex: 0 0 min(22.5rem, 34vw);
+  width: min(22.5rem, 34vw);
   height: 100%;
   display: flex;
   flex-direction: column;
   background:
-    linear-gradient(180deg, rgba(22, 24, 28, 0.92) 0%, rgba(16, 18, 22, 0.96) 100%);
+    linear-gradient(180deg, rgba(22, 24, 28, 0.98) 0%, rgba(16, 18, 22, 1) 100%);
   border-left: 1px solid rgba(232, 228, 216, 0.08);
-  backdrop-filter: blur(16px);
   padding: 1.5rem 1.35rem 1.25rem;
-  transform: translateX(0);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   animation: panel-in 0.9s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -207,7 +215,7 @@
 .panel__title {
   margin: 0.2rem 0 0;
   font-family: 'Bebas Neue', 'Barlow Condensed', sans-serif;
-  font-size: 2.1rem;
+  font-size: 2rem;
   letter-spacing: 0.04em;
   color: #e8e4d8;
   line-height: 1;
@@ -273,7 +281,7 @@
   background: rgba(255, 255, 255, 0.02);
   color: #e8e4d8;
   text-align: left;
-  padding: 0.9rem 1rem;
+  padding: 0.85rem 0.95rem;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -303,7 +311,7 @@
 .option__name {
   display: block;
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -312,7 +320,7 @@
   display: block;
   margin-top: 0.25rem;
   font-family: 'Barlow', sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   line-height: 1.35;
   color: rgba(200, 196, 184, 0.65);
 }
@@ -425,10 +433,33 @@
   display: none;
 }
 
+/* Brand/rail/hint live inside stage via portal-like absolute positioning
+   Configurator renders them as siblings of panel — wrap stage overlays */
+.stage-overlays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.stage-overlays .rail,
+.stage-overlays .mobile-toggle {
+  pointer-events: auto;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
+  .app__viewport {
+    flex-direction: column;
+  }
+
+  .app__stage {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
   .brand__title {
-    font-size: clamp(3.5rem, 16vw, 5.5rem);
+    font-size: clamp(3.2rem, 14vw, 5rem);
   }
 
   .rail {
@@ -436,7 +467,8 @@
     flex-wrap: nowrap;
     left: 0.75rem;
     right: 0.75rem;
-    bottom: 4.75rem;
+    top: auto;
+    bottom: 1rem;
     max-height: none;
     overflow-x: auto;
     padding-bottom: 0.25rem;
@@ -448,14 +480,19 @@
   }
 
   .panel {
-    top: auto;
+    position: absolute;
+    left: 0;
+    right: 0;
     bottom: 0;
-    height: min(58vh, 28rem);
+    top: auto;
     width: 100%;
+    flex: none;
+    height: min(56vh, 28rem);
     border-left: none;
     border-top: 1px solid rgba(232, 228, 216, 0.1);
     transform: translateY(110%);
     animation: none;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .panel.is-open {
@@ -478,6 +515,7 @@
     text-transform: uppercase;
     padding: 0.7rem 1rem;
     cursor: pointer;
+    pointer-events: auto;
   }
 
   .hint {

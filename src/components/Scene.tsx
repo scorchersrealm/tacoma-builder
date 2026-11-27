@@ -82,8 +82,7 @@ export function Scene() {
       <color attach="background" args={['#16191E']} />
       <fog attach="fog" args={['#16191E', 12, 30]} />
 
-      {/* Bias camera left so the truck clears the right panel */}
-      <PerspectiveCamera makeDefault position={[5.8, 2.9, 8.2]} fov={36} />
+      <PerspectiveCamera makeDefault position={[6.2, 3.0, 7.8]} fov={38} />
       <OrbitControls
         makeDefault
         enablePan={false}
@@ -91,7 +90,7 @@ export function Scene() {
         maxPolarAngle={Math.PI / 2.05}
         minDistance={5}
         maxDistance={14}
-        target={[-0.6, 0.95, 0]}
+        target={[0.15, 0.95, 0]}
         enableDamping
         dampingFactor={0.06}
       />
@@ -122,9 +121,7 @@ export function Scene() {
 
       <Suspense fallback={null}>
         <Environment preset="warehouse" environmentIntensity={0.28} />
-        <group position={[-0.85, 0, 0]}>
-          <Truck />
-        </group>
+        <Truck />
         <Ground />
         <RingMark />
         <AmbientDust />
