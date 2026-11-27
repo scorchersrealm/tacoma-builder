@@ -90,7 +90,7 @@ export function Scene() {
         maxPolarAngle={Math.PI / 2.05}
         minDistance={5}
         maxDistance={14}
-        target={[0.15, 0.95, 0]}
+        target={[0.45, 0.95, 0]}
         enableDamping
         dampingFactor={0.06}
       />
@@ -121,7 +121,9 @@ export function Scene() {
 
       <Suspense fallback={null}>
         <Environment preset="warehouse" environmentIntensity={0.28} />
-        <Truck />
+        <group position={[0.35, 0, 0]}>
+          <Truck />
+        </group>
         <Ground />
         <RingMark />
         <AmbientDust />
