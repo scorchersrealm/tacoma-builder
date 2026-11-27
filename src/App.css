@@ -54,10 +54,10 @@
 }
 
 .brand__title {
-  margin: 0.15em 0 0;
+  margin: 0.1em 0 0;
   font-family: 'Bebas Neue', 'Barlow Condensed', sans-serif;
   font-weight: 400;
-  font-size: clamp(3.75rem, 11vw, 7rem);
+  font-size: clamp(3.25rem, 9vw, 5.75rem);
   line-height: 0.85;
   letter-spacing: 0.04em;
   color: #e8e4d8;
@@ -101,7 +101,7 @@
 .rail {
   position: absolute;
   left: clamp(1rem, 2.5vw, 2rem);
-  top: clamp(9.5rem, 20vh, 12.5rem);
+  top: clamp(12rem, 28vh, 15.5rem);
   bottom: clamp(3.25rem, 6vh, 4.5rem);
   z-index: 5;
   display: flex;
